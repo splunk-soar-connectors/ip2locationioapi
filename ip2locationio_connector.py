@@ -41,7 +41,10 @@ class Ip2LocationIoConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Empty response and no information in the header. Status code: {response.status_code}"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Empty response and no information in the header. Status code: {response.status_code}",
+            ),
             None,
         )
 
@@ -69,12 +72,19 @@ class Ip2LocationIoConnector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -107,7 +117,9 @@ class Ip2LocationIoConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         url = self._base_url + endpoint
 
@@ -115,12 +127,17 @@ class Ip2LocationIoConnector(BaseConnector):
             r = request_func(url, verify=config.get("verify_server_cert", True), **kwargs)
         except requests.exceptions.RequestException as e:
             return RetVal(
-                action_result.set_status(phantom.APP_ERROR, f"Error connecting to IP2Location.io. Details: {type(e).__name__}"),
+                action_result.set_status(
+                    phantom.APP_ERROR,
+                    f"Error connecting to IP2Location.io. Details: {type(e).__name__}",
+                ),
                 resp_json,
             )
         except Exception as e:
             return RetVal(
-                action_result.set_status(phantom.APP_ERROR, f"Unexpected connection error. Details: {type(e).__name__}"),
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unexpected connection error. Details: {type(e).__name__}"
+                ),
                 resp_json,
             )
 
@@ -212,7 +229,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None

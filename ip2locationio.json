@@ -5,7 +5,7 @@
     "type": "information",
     "product_vendor": "IP2Location.io",
     "product_name": "IP2Location.io",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "logo": "logo_ip2locationio.svg",
     "logo_dark": "logo_ip2locationio_dark.svg",
@@ -21,7 +21,7 @@
     "utctime_updated": "2026-07-31T17:01:09.931407Z",
     "package_name": "phantom_ip2locationio",
     "main_module": "ip2locationio_connector.py",
-    "min_phantom_version": "6.3.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "api_key": {
@@ -114,9 +114,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }

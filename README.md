@@ -4,7 +4,7 @@ Publisher: IP2Location.io <br>
 Connector Version: 2.0.0 <br>
 Product Vendor: IP2Location.io <br>
 Product Name: IP2Location.io <br>
-Minimum Product Version: 6.3.0
+Minimum Product Version: 7.0.0
 
 Query IP geolocation data from IP2Location.io API
 

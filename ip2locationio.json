@@ -17,8 +17,8 @@
         }
     ],
     "license": "Copyright (c) IP2Location.io, 2024-2026",
-    "app_version": "2.0.0",
-    "utctime_updated": "2026-07-31T17:01:09.931407Z",
+    "app_version": "2.0.1",
+    "utctime_updated": "2026-12-31T04:33:30.677540Z",
     "package_name": "phantom_ip2locationio",
     "main_module": "ip2locationio_connector.py",
     "min_phantom_version": "7.0.0",

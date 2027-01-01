@@ -1,4 +1,4 @@
-# File: ip2locationio_connector.py
+# This source file is ip2locationio_connector.py.
 #
 # Copyright (c) IP2Location.io, 2024-2026
 #
